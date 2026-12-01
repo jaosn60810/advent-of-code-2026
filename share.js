@@ -60,8 +60,10 @@ function hasUnpushedChanges(root) {
 }
 
 // 用 Windows 的預設瀏覽器打開網址（WSL）
+// 不用 explorer.exe：網址帶 ? 和參數時常常打不開，而且它不管成功失敗都回傳 1
 function openUrl(url) {
-  spawnSync("explorer.exe", [url]);
+  const r = spawnSync("rundll32.exe", ["url.dll,FileProtocolHandler", url]);
+  return r.status === 0;
 }
 
 // 複製到 Windows 剪貼簿：clip.exe 要 UTF-16LE，中文和 emoji 才不會變亂碼
@@ -123,17 +125,25 @@ export async function cmdShare(root, day, flags) {
 
   if (wantX) {
     // X 可以直接把文字帶進發文框
-    openUrl(`https://x.com/intent/post?text=${encodeURIComponent(xText)}`);
-    console.log("✅ 已打開 X 發文頁，文字已經填好，確認後按「發佈」");
+    const url = `https://x.com/intent/post?text=${encodeURIComponent(xText)}`;
+    const opened = openUrl(url);
+    console.log(opened ? "✅ 已打開 X 發文頁，文字已經填好，確認後按「發佈」" : "⚠️  沒辦法自動打開瀏覽器");
+    console.log(`   沒看到的話，Ctrl+點這個連結：\n   ${url}\n`);
   }
   if (wantLinkedin) {
     // LinkedIn 的網址帶不了這麼長的中文，改成複製到剪貼簿，再打開發文框
+    const url = "https://www.linkedin.com/feed/?shareActive=true";
     if (copyToClipboard(linkedinText)) {
-      openUrl("https://www.linkedin.com/feed/?shareActive=true");
-      console.log("✅ LinkedIn 文案已複製到剪貼簿，已打開發文框，按 Ctrl+V 貼上，確認後按「發佈」");
+      const opened = openUrl(url);
+      console.log(
+        opened
+          ? "✅ LinkedIn 文案已複製到剪貼簿，已打開發文框，按 Ctrl+V 貼上，確認後按「發佈」"
+          : "⚠️  沒辦法自動打開瀏覽器；LinkedIn 文案已複製到剪貼簿",
+      );
     } else {
       console.log("⚠️  複製到剪貼簿失敗，請自己複製上面的 LinkedIn 文案");
     }
+    console.log(`   沒看到的話，Ctrl+點這個連結：\n   ${url}\n`);
   }
   if (wantX && wantLinkedin) {
     console.log("\n提醒：剪貼簿裡是 LinkedIn 的文案；X 的文字已經在發文框裡，不用貼。");
