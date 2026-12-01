@@ -1,5 +1,7 @@
 # Advent of Code 2026
 
+🌐 進度網頁：https://jaosn60810.github.io/advent-of-code-2026/
+
 https://adventofcode.com/2026
 
 純 Node.js（>= 22），不用裝任何套件。
@@ -21,6 +23,12 @@ npm run new 1          # 建立 day01/，下載 input 和題目範例
 npm test 1             # 用範例驗證（npm test 不給數字就跑全部）
 npm run day 1 -- -e    # 用 example.txt 跑
 npm run day 1          # 用真正的 input 跑，拿答案去交
+```
+
+交對之後，在 `progress.json` 記下星星數和一句解法，push 後網頁就會更新：
+
+```json
+"1": { "title": "Dusty Shed", "stars": 2, "note": "一句話說明解法" }
 ```
 
 每天的資料夾：

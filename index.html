@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Advent of Code 2026 · JavaScript</title>
+  <meta name="description" content="我的 Advent of Code 2026 解題進度與 JavaScript 解答">
+  <meta property="og:title" content="Advent of Code 2026 · JavaScript">
+  <meta property="og:description" content="我的 Advent of Code 2026 解題進度與 JavaScript 解答">
+  <style>
+    :root {
+      --bg: #0f1115;
+      --panel: #171a21;
+      --panel-hover: #1d212a;
+      --border: #262b36;
+      --text: #e7e9ee;
+      --muted: #8b92a0;
+      --star: #f5b942;
+      --star-dim: #3a3f4b;
+      --accent: #7cc4ff;
+      --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", "Noto Sans TC", sans-serif;
+    }
+    main { max-width: 820px; margin: 0 auto; padding: 56px 20px 80px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header h1 { margin: 0; font-size: 2rem; letter-spacing: -0.02em; }
+    header h1 span { color: var(--muted); font-weight: 400; }
+    .sub { color: var(--muted); margin: 6px 0 0; }
+    .links { margin-top: 10px; display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.95rem; }
+
+    .summary {
+      margin: 36px 0 28px;
+      padding: 20px 22px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .summary-top { display: flex; justify-content: space-between; align-items: baseline; }
+    .count { font-size: 1.9rem; font-weight: 700; }
+    .count small { font-size: 1rem; color: var(--muted); font-weight: 400; }
+    .bar { margin-top: 12px; height: 8px; background: var(--star-dim); border-radius: 99px; overflow: hidden; }
+    .bar > div { height: 100%; background: var(--star); border-radius: 99px; transition: width .6s ease; }
+
+    .days { display: flex; flex-direction: column; gap: 10px; }
+    details {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    summary {
+      list-style: none;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      gap: 4px 14px;
+      align-items: center;
+      padding: 16px 20px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary:hover { background: var(--panel-hover); }
+    .day-num { font-family: var(--mono); color: var(--muted); font-size: 0.9rem; }
+    .title { font-weight: 600; }
+    .stars { font-size: 1.15rem; letter-spacing: 2px; color: var(--star); }
+    .stars .off { color: var(--star-dim); }
+    .note { grid-column: 2 / 4; color: var(--muted); font-size: 0.93rem; }
+
+    details.locked, details.todo { opacity: 0.45; }
+    details.locked summary, details.todo summary { cursor: default; }
+    details.locked summary:hover, details.todo summary:hover { background: none; }
+
+    .code-wrap { border-top: 1px solid var(--border); }
+    .code-head {
+      display: flex; justify-content: space-between;
+      padding: 10px 20px; font-size: 0.85rem; color: var(--muted);
+      font-family: var(--mono);
+    }
+    pre {
+      margin: 0; padding: 4px 20px 20px; overflow-x: auto;
+      font: 0.86rem/1.65 var(--mono); color: #d6dae3;
+    }
+    .c-comment { color: #6f7787; font-style: italic; }
+    .c-keyword { color: #c792ea; }
+    .c-string { color: #a5d6a7; }
+    .c-number { color: #f5b942; }
+
+    footer { margin-top: 48px; color: var(--muted); font-size: 0.85rem; text-align: center; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Advent of Code 2026 <span>· JavaScript</span></h1>
+    <p class="sub">每天一題程式謎題，用 Node.js 解，不用任何套件。</p>
+    <div class="links">
+      <a id="repo-link" href="#">GitHub repo</a>
+      <a href="https://adventofcode.com/2026">adventofcode.com</a>
+    </div>
+  </header>
+
+  <section class="summary">
+    <div class="summary-top">
+      <div class="count"><span id="star-count">0</span> <small>/ <span id="star-total">24</span> ★</small></div>
+      <div class="sub" id="day-count"></div>
+    </div>
+    <div class="bar"><div id="bar" style="width:0"></div></div>
+  </section>
+
+  <section class="days" id="days"></section>
+
+  <footer>題目與 input 版權屬於 Advent of Code，這裡只放我自己的解答。</footer>
+</main>
+
+<script type="module">
+  const YEAR = 2026;
+  const DAYS = 12;
+  const REPO = "https://github.com/jaosn60810/advent-of-code-2026";
+  const pad = (d) => String(d).padStart(2, "0");
+
+  document.getElementById("repo-link").href = REPO;
+  document.getElementById("star-total").textContent = DAYS * 2;
+
+  // 每天的題目在美東時間午夜（UTC 05:00）解鎖
+  const isUnlocked = (day) => Date.now() >= Date.UTC(YEAR, 11, day, 5);
+
+  const progress = await fetch("progress.json", { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : {}))
+    .catch(() => ({}));
+
+  // 很簡單的語法上色：只處理註解、字串、關鍵字、數字
+  const KEYWORDS = new Set("const let var function return export import from for of in if else while new class async await null undefined true false".split(" "));
+  function highlight(code) {
+    const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const token = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(\d+(?:\.\d+)?)\b|([A-Za-z_$][\w$]*)/g;
+    let out = "";
+    let last = 0;
+    for (const m of code.matchAll(token)) {
+      out += esc(code.slice(last, m.index));
+      const [text, comment, string, number, word] = m;
+      if (comment) out += `<span class="c-comment">${esc(text)}</span>`;
+      else if (string) out += `<span class="c-string">${esc(text)}</span>`;
+      else if (number) out += `<span class="c-number">${text}</span>`;
+      else if (KEYWORDS.has(word)) out += `<span class="c-keyword">${word}</span>`;
+      else out += esc(text);
+      last = m.index + text.length;
+    }
+    return out + esc(code.slice(last));
+  }
+
+  const list = document.getElementById("days");
+  let totalStars = 0;
+  let solvedDays = 0;
+
+  for (let day = 1; day <= DAYS; day++) {
+    const info = progress[day];
+    const stars = info?.stars ?? 0;
+    totalStars += stars;
+    if (stars > 0) solvedDays++;
+
+    const el = document.createElement("details");
+    if (!isUnlocked(day)) el.className = "locked";
+    else if (!info) el.className = "todo";
+
+    const summary = document.createElement("summary");
+    const starHtml = [0, 1].map((i) => (i < stars ? "★" : '<span class="off">★</span>')).join("");
+    const title = info?.title ?? (isUnlocked(day) ? "尚未解題" : `12/${day} 解鎖`);
+    summary.innerHTML = `
+      <span class="day-num">Day ${pad(day)}</span>
+      <span class="title"></span>
+      <span class="stars">${starHtml}</span>
+      ${info?.note ? '<span class="note"></span>' : ""}`;
+    summary.querySelector(".title").textContent = title;
+    if (info?.note) summary.querySelector(".note").textContent = info.note;
+    el.append(summary);
+
+    if (info) {
+      // 展開時才載入該天的 solution.js
+      el.addEventListener("toggle", async () => {
+        if (!el.open || el.dataset.loaded) return;
+        el.dataset.loaded = "1";
+        const path = `day${pad(day)}/solution.js`;
+        const wrap = document.createElement("div");
+        wrap.className = "code-wrap";
+        wrap.innerHTML = `<div class="code-head"><span>${path}</span><a href="${REPO}/blob/main/${path}">在 GitHub 上看</a></div><pre>載入中…</pre>`;
+        el.append(wrap);
+        const pre = wrap.querySelector("pre");
+        try {
+          const res = await fetch(path);
+          if (!res.ok) throw new Error(res.status);
+          pre.innerHTML = highlight(await res.text());
+        } catch {
+          pre.textContent = "載入失敗，請到 GitHub 上看。";
+        }
+      });
+    } else {
+      summary.addEventListener("click", (e) => e.preventDefault());
+    }
+
+    list.append(el);
+  }
+
+  document.getElementById("star-count").textContent = totalStars;
+  document.getElementById("day-count").textContent = `已解 ${solvedDays} / ${DAYS} 天`;
+  requestAnimationFrame(() => {
+    document.getElementById("bar").style.width = `${(totalStars / (DAYS * 2)) * 100}%`;
+  });
+</script>
+</body>
+</html>

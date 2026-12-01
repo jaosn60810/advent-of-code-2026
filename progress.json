@@ -1,0 +1,7 @@
+{
+  "1": {
+    "title": "Dusty Shed",
+    "stars": 2,
+    "note": "用 Map.groupBy 統計每個 ID 的出現次數，依次數排序後，取最多的三個（Part 1）和最少的三個（Part 2）相乘。"
+  }
+}
