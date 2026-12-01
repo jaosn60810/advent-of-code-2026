@@ -55,6 +55,39 @@ async function fetchInput(day) {
   console.log(`已下載 day${pad(day)}/input.txt`);
 }
 
+const decode = (s) =>
+  s
+    .replace(/<[^>]+>/g, "")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, "&");
+
+// 題目頁第一個 <pre><code> 通常就是範例（少數題目例外，抓錯就自己改）
+async function fetchExample(day) {
+  const target = join(dayDir(day), "example.txt");
+  if (existsSync(target) && statSync(target).size > 0) {
+    console.log(`已有 day${pad(day)}/example.txt，略過`);
+    return;
+  }
+  const session = loadSession();
+  const res = await fetch(`https://adventofcode.com/${YEAR}/day/${day}`, {
+    headers: {
+      ...(session && { Cookie: `session=${session}` }),
+      "User-Agent": "advent-of-code-2026 personal helper (node fetch)",
+    },
+  });
+  const match = res.ok && (await res.text()).match(/<pre><code>([\s\S]*?)<\/code><\/pre>/);
+  if (!match) {
+    console.log("抓不到範例，請自己貼到 example.txt");
+    return;
+  }
+  const example = decode(match[1]);
+  writeFileSync(target, example);
+  console.log(`已抓範例 day${pad(day)}/example.txt（${example.trimEnd().split("\n").length} 行）`);
+}
+
 async function cmdNew(day) {
   const d = dayDir(day);
   if (existsSync(d)) console.log(`day${pad(day)} 已存在`);
@@ -63,6 +96,7 @@ async function cmdNew(day) {
     console.log(`已建立 day${pad(day)}/`);
   }
   await fetchInput(day);
+  await fetchExample(day);
   console.log(`題目：https://adventofcode.com/${YEAR}/day/${day}`);
 }
 
