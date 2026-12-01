@@ -4,3 +4,4 @@ day*/example.txt
 .env
 
 node_modules/
+_site/

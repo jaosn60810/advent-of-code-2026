@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 這個頁面放在 dayNN/ 底下，base 指回網站根目錄，下面的相對路徑都從根目錄算 -->
+  <base href="../">
+  <title>{{TITLE}} · Advent of Code 2026</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <link rel="canonical" href="{{URL}}">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="{{URL}}">
+  <meta property="og:title" content="{{TITLE}}">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+  <meta property="og:site_name" content="Advent of Code 2026 · JavaScript">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<main>
+  <a class="back" href="./">← 回到進度</a>
+  <article id="post"><p class="sub">載入中…</p></article>
+</main>
+
+<script type="module">
+  import { marked } from "https://cdn.jsdelivr.net/npm/marked@15/lib/marked.esm.js";
+  import { highlight } from "./assets/highlight.js";
+
+  const post = document.getElementById("post");
+  const DAY = "{{DAY}}";
+
+  try {
+    const res = await fetch(`day${DAY}/notes.md`, { cache: "no-store" });
+    if (!res.ok) throw new Error("讀不到這天的筆記");
+    post.innerHTML = marked.parse(await res.text());
+
+    // 程式碼區塊上色
+    for (const code of post.querySelectorAll("pre code")) {
+      code.innerHTML = highlight(code.textContent);
+    }
+
+    // 外部連結開新分頁
+    for (const a of post.querySelectorAll('a[href^="http"]')) a.target = "_blank";
+  } catch (err) {
+    post.innerHTML = `<p class="sub"></p>`;
+    post.querySelector("p").textContent = err.message;
+  }
+</script>
+</body>
+</html>

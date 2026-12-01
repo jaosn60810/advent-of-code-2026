@@ -34,6 +34,26 @@ npm run day 1          # 用真正的 input 跑，拿答案去交
 
 commit 並 push 後網頁就會更新。
 
+## 寫解題筆記和發文
+
+1. 把筆記寫在 `dayXX/notes.md`（第一行 `# 標題` 和第一段文字會變成連結預覽的標題和描述），在 `progress.json` 那天加上 `"notes": true`。push 後會產生獨立頁面 `https://jaosn60810.github.io/advent-of-code-2026/dayXX/`，進度網頁也會出現連結
+2. 發文文案寫在 `dayXX/share-x.txt` 和 `dayXX/share-linkedin.txt`（沒寫的話會用題目名稱和 note 自動產生）
+3. commit 並 push，然後：
+
+```bash
+npm run share 1 -- --dry       # 先看文案，不開瀏覽器
+npm run share 1                # 打開 X（文字已填好）和 LinkedIn（文案已複製，Ctrl+V 貼上）
+npm run share 1 -- --x         # 只發 X
+npm run share 1 -- --linkedin  # 只發 LinkedIn
+```
+
+發文前會先檢查變更都已經 push、連結打得開，最後由你自己按「發佈」。
+
+## 網站怎麼部署
+
+每次 push 到 main，GitHub Actions（`.github/workflows/pages.yml`）會跑 `build.js`，產生 `_site/` 並部署到 GitHub Pages。
+網站上只有解答和筆記，input 和範例不會被放上去。想先在本機看：`npm run preview`，打開 http://localhost:8000
+
 每天的資料夾：
 
 ```

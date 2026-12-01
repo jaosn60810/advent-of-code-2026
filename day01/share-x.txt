@@ -1,0 +1,6 @@
+用 JavaScript 玩 #AdventOfCode 2026 Day 1 🎄
+
+以為是 Two Sum 結果不是、sort 的 a b 一直用猜的、Part 2 還交成範例的答案 😅
+
+把思考過程、第一版、第二版和踩過的坑寫成筆記 👇
+https://jaosn60810.github.io/advent-of-code-2026/day01/

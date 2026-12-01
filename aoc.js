@@ -6,11 +6,13 @@
 //   npm run day 1 -- -e    用 example.txt 跑 day01
 //   npm test 1             跑 day01 的測試（不給數字就跑全部）
 //   npm run sync           用 cookie 抓每天的星星數，更新 progress.json
+//   npm run share 1        產生 day01 的發文文案，打開 X 和 LinkedIn 發文頁（細節見 share.js）
 
 import { existsSync, readFileSync, writeFileSync, cpSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { spawnSync } from "node:child_process";
+import { cmdShare } from "./share.js";
 
 const YEAR = 2026;
 const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -167,7 +169,7 @@ async function cmdSync() {
 
 const [cmd, dayArg, ...flags] = process.argv.slice(2);
 const day = dayArg ? Number(dayArg) : undefined;
-const usage = "用法：node aoc.js <new|run|test> <day> [-e]，或 node aoc.js sync";
+const usage = "用法：node aoc.js <new|run|test|share> <day> [-e]，或 node aoc.js sync";
 
 if (cmd === "test") cmdTest(day);
 else if (cmd === "sync") await cmdSync();
@@ -176,6 +178,7 @@ else if (!day || Number.isNaN(day)) {
   process.exit(1);
 } else if (cmd === "new") await cmdNew(day);
 else if (cmd === "run") await cmdRun(day, flags.includes("-e") || flags.includes("--example"));
+else if (cmd === "share") await cmdShare(ROOT, day, flags);
 else {
   console.error(usage);
   process.exit(1);

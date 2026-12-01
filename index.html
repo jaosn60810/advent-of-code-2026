@@ -73,7 +73,7 @@
       <span class="title"></span>
       <span class="stars">${starHtml}</span>
       ${info?.note ? '<span class="note"></span>' : ""}
-      ${info?.notes ? `<a class="notes-link" href="post.html?day=${day}">📝 閱讀解題筆記 →</a>` : ""}`;
+      ${info?.notes ? `<a class="notes-link" href="day${pad(day)}/">📝 閱讀解題筆記 →</a>` : ""}`;
     summary.querySelector(".title").textContent = title;
     if (info?.note) summary.querySelector(".note").textContent = info.note;
     el.append(summary);

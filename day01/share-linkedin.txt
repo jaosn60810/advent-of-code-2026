@@ -1,0 +1,30 @@
+🎄 Advent of Code 2026 Day 1：我以為是 Two Sum，結果不是
+
+今年開始用 JavaScript 玩 Advent of Code（每天一題程式謎題，到 12/12）。Day 1 題目很短，但我踩了好幾個坑，記錄一下。
+
+📌 題目大意
+給一串 ID。Part 1 找出現最多的三個 ID 相乘，Part 2 找出現最少的三個相乘。
+
+❌ 坑 1：看到「相乘」就以為是 Two Sum
+我的第一反應是「這是 Two Sum 吧？」，但這題要的其實是統計次數，跟 Two Sum 完全不同。
+還好我的另一個直覺是對的：用物件記錄每個 ID 出現幾次，排序後把答案乘出來。
+教訓：先把題目讀完，再決定要套哪個模板。
+
+❌ 坑 2：sort 的 a、b 一直用猜的
+這次終於搞懂：sort 只看回傳值的正負，負數代表 a 排前面。
+所以 a - b 是小到大，b - a 是大到小。
+另外 .sort() 不給 function 的話，會把數字當字串比：[10, 9, 1] 會排成 [1, 10, 9]。
+
+❌ 坑 3：Part 2 交成範例的答案
+Part 2 交出去被判 too low，還要等一分鐘才能再交。
+重新下載 input、逐行檢查、交叉驗算了半天，結果程式完全沒錯，是我把題目範例的答案交出去了 😅
+教訓：答案錯了，先確認自己交的是哪個數字。
+
+✨ 第一版用物件計數，加上 Object.entries、sort、reduce；第二版改用 Map.groupBy，一行分組，只排序一次就能同時解 Part 1 和 Part 2。
+兩版程式碼和完整的思考過程都寫在筆記裡 👇
+https://jaosn60810.github.io/advent-of-code-2026/day01/
+
+這次是用 Claude Code 當 pair programmer：我想解法，它幫忙實作和解釋語法。
+程式碼：https://github.com/jaosn60810/advent-of-code-2026
+
+#AdventOfCode #JavaScript #NodeJS

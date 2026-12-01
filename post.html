@@ -2,48 +2,12 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>解題筆記 · Advent of Code 2026</title>
-  <meta name="description" content="我的 Advent of Code 2026 解題筆記：思考過程、第一版、第二版和踩過的坑">
-  <meta property="og:title" content="Advent of Code 2026 解題筆記">
-  <meta property="og:description" content="我的 Advent of Code 2026 解題筆記：思考過程、第一版、第二版和踩過的坑">
-  <link rel="stylesheet" href="assets/site.css">
+  <!-- 舊網址 post.html?day=1 轉到新網址 day01/ -->
+  <script>
+    const day = Number(new URLSearchParams(location.search).get("day"));
+    location.replace(day ? `day${String(day).padStart(2, "0")}/` : "./");
+  </script>
 </head>
-<body>
-<main>
-  <a class="back" href="./">← 回到進度</a>
-  <article id="post"><p class="sub">載入中…</p></article>
-</main>
-
-<script type="module">
-  import { marked } from "https://cdn.jsdelivr.net/npm/marked@15/lib/marked.esm.js";
-  import { highlight } from "./assets/highlight.js";
-
-  const post = document.getElementById("post");
-  const day = Number(new URLSearchParams(location.search).get("day"));
-  const pad = (d) => String(d).padStart(2, "0");
-
-  try {
-    if (!day) throw new Error("沒有指定哪一天");
-    const res = await fetch(`day${pad(day)}/notes.md`, { cache: "no-store" });
-    if (!res.ok) throw new Error("這天還沒有筆記");
-    post.innerHTML = marked.parse(await res.text());
-
-    // 第一個標題當作頁面標題
-    const h1 = post.querySelector("h1");
-    if (h1) document.title = `${h1.textContent} · Advent of Code 2026`;
-
-    // 程式碼區塊上色
-    for (const code of post.querySelectorAll("pre code")) {
-      code.innerHTML = highlight(code.textContent);
-    }
-
-    // 外部連結開新分頁
-    for (const a of post.querySelectorAll('a[href^="http"]')) a.target = "_blank";
-  } catch (err) {
-    post.innerHTML = `<p class="sub"></p>`;
-    post.querySelector("p").textContent = err.message;
-  }
-</script>
-</body>
+<body></body>
 </html>
