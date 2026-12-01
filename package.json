@@ -8,6 +8,7 @@
   "scripts": {
     "new": "node aoc.js new",
     "day": "node aoc.js run",
-    "test": "node aoc.js test"
+    "test": "node aoc.js test",
+    "sync": "node aoc.js sync"
   }
 }

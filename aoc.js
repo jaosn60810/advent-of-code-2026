@@ -5,6 +5,7 @@
 //   npm run day 1          用 input.txt 跑 day01
 //   npm run day 1 -- -e    用 example.txt 跑 day01
 //   npm test 1             跑 day01 的測試（不給數字就跑全部）
+//   npm run sync           用 cookie 抓每天的星星數，更新 progress.json
 
 import { existsSync, readFileSync, writeFileSync, cpSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -121,11 +122,55 @@ function cmdTest(day) {
   process.exit(r.status ?? 1);
 }
 
+// 讀每天的題目頁：題目名稱在 <h2>，每交對一部分就多一句 "Your puzzle answer was"
+async function cmdSync() {
+  const session = loadSession();
+  if (!session) {
+    console.error("找不到 AOC_SESSION，無法讀取你的進度");
+    process.exit(1);
+  }
+  const file = join(ROOT, "progress.json");
+  const progress = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
+
+  for (let d = 1; d <= 12; d++) {
+    if (Date.now() < Date.UTC(YEAR, 11, d, 5)) break; // 還沒解鎖
+    const res = await fetch(`https://adventofcode.com/${YEAR}/day/${d}`, {
+      headers: {
+        Cookie: `session=${session}`,
+        "User-Agent": "advent-of-code-2026 personal helper (node fetch)",
+      },
+    });
+    if (!res.ok) {
+      console.log(`Day ${d}：HTTP ${res.status}，略過`);
+      continue;
+    }
+    const html = await res.text();
+    const title = html.match(/<h2>--- Day \d+: (.*?) ---<\/h2>/)?.[1];
+    const stars = (html.match(/Your puzzle answer was/g) ?? []).length;
+    if (!title) {
+      console.log(`Day ${d}：讀不到題目，cookie 可能過期了`);
+      continue;
+    }
+    if (stars === 0 && !progress[d]) {
+      console.log(`Day ${d}：${decode(title)}，還沒解`);
+      continue;
+    }
+    // 保留你自己寫的 note，只更新名稱和星星
+    progress[d] = { ...progress[d], title: decode(title), stars };
+    console.log(`Day ${d}：${decode(title)} ${"★".repeat(stars)}${"☆".repeat(2 - stars)}`);
+  }
+
+  const sorted = Object.fromEntries(Object.entries(progress).sort((a, b) => a[0] - b[0]));
+  writeFileSync(file, JSON.stringify(sorted, null, 2) + "\n");
+  console.log("已更新 progress.json，commit 並 push 後網頁就會更新");
+}
+
 const [cmd, dayArg, ...flags] = process.argv.slice(2);
 const day = dayArg ? Number(dayArg) : undefined;
-const usage = "用法：node aoc.js <new|run|test> <day> [-e]";
+const usage = "用法：node aoc.js <new|run|test> <day> [-e]，或 node aoc.js sync";
 
 if (cmd === "test") cmdTest(day);
+else if (cmd === "sync") await cmdSync();
 else if (!day || Number.isNaN(day)) {
   console.error(usage);
   process.exit(1);
