@@ -4,5 +4,11 @@
     "stars": 2,
     "note": "用 Map.groupBy 統計每個 ID 的出現次數，依次數排序後，取最多的三個（Part 1）和最少的三個（Part 2）相乘。",
     "notes": true
+  },
+  "2": {
+    "title": "Fulminating Farmland",
+    "stars": 2,
+    "note": "Part 1 用雙指標模擬機器人走路（其實也能用公式直接算距離）；Part 2 先計數每個顏色，每一步從同顏色往回找，挑能走最遠的。",
+    "notes": true
   }
 }
