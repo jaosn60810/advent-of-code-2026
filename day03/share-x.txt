@@ -1,0 +1,6 @@
+#AdventOfCode 2026 Day 3 ⭐⭐
+
+在地圖上數正方形。Part 1 用中心點，結果奇數邊長的全部漏掉；Part 2 正方形可以是歪的，窮舉完還要除以 4，最後改成只試一個方向，3 秒變 0.4 秒 🌲
+
+筆記 👇
+https://jaosn60810.github.io/advent-of-code-2026/day03/
