@@ -1,0 +1,6 @@
+#AdventOfCode 2026 Day 4 ⭐⭐
+
+找最短的重複指令印條碼。用 i % p 把位置分組、每組丟進 Set，看有沒有兩種顏色；p 從「顏色種類數」開始試，因為 p 個指令最多只能印 p 種顏色。Part 2 直接照用 🏷️
+
+筆記 👇
+https://jaosn60810.github.io/advent-of-code-2026/day04/
