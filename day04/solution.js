@@ -1,23 +1,17 @@
 const parse = (data) => data.split("\n");
 
-// 指令長度 p 可行：第 i 格印的是指令第 i % p 個顏色，
-// 所以同一組（i % p 相同）裡看得到的顏色必須都一樣，? 隨便
+// 指令長度 p 可行嗎？第 i 格印的是指令第 i % p 個，
+// 所以 i % p 相同的格子是同一組，同一組裡看得到的顏色只能有一種
 function fits(barcode, p) {
-  for (let i = p; i < barcode.length; i++) {
-    const color = barcode[i];
-    if (color === "?") continue;
-    // 往前找同一組裡第一個看得到的顏色就好：只要每格都跟它一樣，整組就一樣
-    for (let j = i % p; j < i; j += p) {
-      if (barcode[j] !== "?") {
-        if (barcode[j] !== color) return false;
-        break;
-      }
-    }
+  const groups = Array.from({ length: p }, () => new Set());
+  for (let i = 0; i < barcode.length; i++) {
+    if (barcode[i] === "?") continue; // ? 印什麼都可以，跳過
+    groups[i % p].add(barcode[i]);
   }
-  return true;
+  return groups.every((colors) => colors.size <= 1);
 }
 
-// 從 1 開始試，第一個可行的長度就是最少指令數（p = 長度一定可行）
+// 從 1 開始試，第一個可行的長度就是最少指令數（p = 條碼長度一定可行）
 export function minInstructions(barcode) {
   let p = 1;
   while (!fits(barcode, p)) p++;
