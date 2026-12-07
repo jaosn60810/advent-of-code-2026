@@ -1,0 +1,6 @@
+#AdventOfCode 2026 Day 7 ⭐⭐
+
+照說明書找地點。Part 1 從已知座標往外算；Part 2 地點互相依賴，照著算會卡住，要換成國中的代入消去法。程式從代號改成「家、書店、公園」我才看懂 🗺️
+
+筆記 👇
+https://jaosn60810.github.io/advent-of-code-2026/day07/
