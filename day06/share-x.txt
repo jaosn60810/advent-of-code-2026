@@ -1,0 +1,6 @@
+#AdventOfCode 2026 Day 6 ⭐⭐
+
+第一次碰到圖。找格子正中間：度數最多在範例對、41×41 就不行，改成從外框 BFS 往內縮。Part 2 用兩個角落 BFS 加聯立方程式把格子攤開 🕸️
+
+筆記 👇
+https://jaosn60810.github.io/advent-of-code-2026/day06/

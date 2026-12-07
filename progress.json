@@ -28,5 +28,11 @@
     "stars": 2,
     "note": "BFS：一層一層用 Set 找出按得出的數字，用 seen 只展開沒看過的數字；Part 1 只跑 3 層，Part 2 跑到沒有新數字為止。",
     "notes": true
+  },
+  "6": {
+    "title": "Obscured Airfield",
+    "stars": 2,
+    "note": "把電線建成圖。Part 1 從度數 2、3 的外框同時 BFS 往內縮，最後剩下正中間；Part 2 從兩個角落 BFS，聯立解出每盞燈的列和行，再試 8 種擺法對上 3 盞燈的座標。",
+    "notes": true
   }
 }
