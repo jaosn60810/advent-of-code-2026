@@ -22,5 +22,11 @@
     "stars": 2,
     "note": "把位置用 i % p 分組、每組放進 Set，每組最多一種顏色就行；p 從顏色種類數開始往上試。Part 2 把換行拿掉接成一條，照用。",
     "notes": true
+  },
+  "5": {
+    "title": "Rhythmic Factory",
+    "stars": 2,
+    "note": "BFS：一層一層用 Set 找出按得出的數字，用 seen 只展開沒看過的數字；Part 1 只跑 3 層，Part 2 跑到沒有新數字為止。",
+    "notes": true
   }
 }

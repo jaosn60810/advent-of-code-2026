@@ -1,0 +1,6 @@
+#AdventOfCode 2026 Day 5 ⭐⭐
+
+一台按鈕很怪的微波爐。我以為是 DP，其實是 BFS；Part 2 我以為「超過四位數就停」，結果會繞圈停不下來。正確的停止條件是：這一層沒有新數字 🔁
+
+筆記 👇
+https://jaosn60810.github.io/advent-of-code-2026/day05/
