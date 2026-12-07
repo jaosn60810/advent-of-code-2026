@@ -52,9 +52,11 @@ async function checkLive(url) {
   }
 }
 
-function hasUnpushedChanges(root) {
+// 只看會影響這一天網頁的變更：已追蹤的檔案，加上這一天的資料夾
+// （還沒做的 day06/ 之類沒 commit 的資料夾不算）
+function hasUnpushedChanges(root, dir) {
   const run = (args) => spawnSync("git", args, { cwd: root, encoding: "utf8" }).stdout?.trim() ?? "";
-  const dirty = run(["status", "--porcelain"]);
+  const dirty = run(["status", "--porcelain", "--untracked-files=no"]) || run(["status", "--porcelain", "--", dir]);
   const ahead = run(["rev-list", "--count", "@{u}..HEAD"]);
   return Boolean(dirty) || Number(ahead) > 0;
 }
@@ -110,7 +112,7 @@ export async function cmdShare(root, day, flags) {
   if (dry) return;
 
   // 發文前的檢查
-  if (hasUnpushedChanges(root)) {
+  if (hasUnpushedChanges(root, dir)) {
     console.error("⚠️  還有沒 commit 或沒 push 的變更。網頁上的內容可能還是舊的，請先 commit 並 push。");
     process.exit(1);
   }
