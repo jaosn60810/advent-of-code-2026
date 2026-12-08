@@ -1,0 +1,6 @@
+#AdventOfCode 2026 Day 8 ⭐⭐
+
+把一小段字母一直延長成密碼。Part 1 想法對但 JS 方法錯一堆（slice ≠ splice）；Part 2 字串大到做不出來，我把每一步列成表格，自己找出「加起來都一樣」的公式往回追 🔤
+
+筆記 👇
+https://jaosn60810.github.io/advent-of-code-2026/day08/
