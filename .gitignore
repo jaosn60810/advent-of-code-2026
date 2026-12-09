@@ -1,6 +1,6 @@
 # AoC 作者要求不要公開 puzzle input 和題目內容
 input.txt
-day*/example.txt
+day*/example*.txt
 .env
 
 node_modules/

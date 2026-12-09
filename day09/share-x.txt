@@ -1,0 +1,6 @@
+#AdventOfCode 2026 Day 9 ⭐⭐
+
+像數獨一樣推理電路板的線路：每格記住所有可能，一直刪到不能再刪。Part 2 要連成一個大圈，用 BFS 幫「繩子」編號，編號一樣就不能接，不然會圍成小圈 🧩
+
+筆記 👇
+https://jaosn60810.github.io/advent-of-code-2026/day09/
